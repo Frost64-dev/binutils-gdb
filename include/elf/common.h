@@ -459,6 +459,9 @@
    architecture was derived.  */
 #define EM_CSKY_OLD		EM_MCORE
 
+/* Frost64 value, unofficial */
+#define EM_FROST64 0xF564
+
 /* See the above comment before you add a new EM_* value here.  */
 
 /* Values for e_version.  */

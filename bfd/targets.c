@@ -730,6 +730,7 @@ extern const bfd_target bpf_elf64_le_vec;
 extern const bfd_target bpf_elf64_be_vec;
 extern const bfd_target epiphany_elf32_vec;
 extern const bfd_target fr30_elf32_vec;
+extern const bfd_target frost64_elf64_le_vec;
 extern const bfd_target frv_elf32_vec;
 extern const bfd_target frv_elf32_fdpic_vec;
 extern const bfd_target h8300_elf32_vec;
@@ -1071,6 +1072,10 @@ static const bfd_target * const _bfd_target_vector[] =
 	&epiphany_elf32_vec,
 
 	&fr30_elf32_vec,
+
+#ifdef BFD64
+	&frost64_elf64_le_vec,
+#endif
 
 	&frv_elf32_vec,
 	&frv_elf32_fdpic_vec,

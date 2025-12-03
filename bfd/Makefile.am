@@ -112,6 +112,7 @@ ALL_MACHINES = \
 	cpu-dlx.lo \
 	cpu-epiphany.lo \
 	cpu-fr30.lo \
+	cpu-frost64.lo \
 	cpu-frv.lo \
 	cpu-ft32.lo \
 	cpu-h8300.lo \
@@ -195,6 +196,7 @@ ALL_MACHINES_CFILES = \
 	cpu-dlx.c \
 	cpu-epiphany.c \
 	cpu-fr30.c \
+	cpu-frost64.c \
 	cpu-frv.c \
 	cpu-ft32.c \
 	cpu-h8300.c \
@@ -552,6 +554,7 @@ BFD64_BACKENDS = \
 	elf64-alpha.lo \
 	elf64-amdgcn.lo \
 	elf64-bpf.lo \
+	elf64-frost64.lo \
 	elf64-gen.lo \
 	elf64-hppa.lo \
 	elf64-ia64-vms.lo \
@@ -605,6 +608,7 @@ BFD64_BACKENDS_CFILES = \
 	elf64-alpha.c \
 	elf64-amdgcn.c \
 	elf64-bpf.c \
+	elf64-frost64.c \
 	elf64-gen.c \
 	elf64-hppa.c \
 	elf64-ia64-vms.c \
