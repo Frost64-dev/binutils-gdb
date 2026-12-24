@@ -57,6 +57,7 @@ CPU_DOCS = \
 	%D%/c-csky.texi \
 	%D%/c-d10v.texi \
 	%D%/c-epiphany.texi \
+	%D%/c-frost64.texi \
 	%D%/c-h8300.texi \
 	%D%/c-hppa.texi \
 	%D%/c-i386.texi \

@@ -197,6 +197,8 @@ case ${generic_target} in
   epiphany-*-*)				fmt=elf ;;
 
   fr30-*-*)				fmt=elf ;;
+  frost64-*-*)				fmt=elf ;;
+
   frv-*-*linux*)			fmt=elf em=linux;;
   frv-*-*)				fmt=elf ;;
 

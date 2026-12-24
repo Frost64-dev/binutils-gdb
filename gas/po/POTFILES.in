@@ -70,6 +70,8 @@ config/tc-epiphany.c
 config/tc-epiphany.h
 config/tc-fr30.c
 config/tc-fr30.h
+config/tc-frost64.c
+config/tc-frost64.h
 config/tc-frv.c
 config/tc-frv.h
 config/tc-ft32.c

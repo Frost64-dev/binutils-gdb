@@ -1,0 +1,136 @@
+@c Copyright (C) 2025-2026 Free Software Foundation, Inc.
+@c This is part of the GAS manual.
+@c For copying conditions, see the file as.texinfo.
+@ifset GENERIC
+@page
+@node Frost64-Dependent
+@chapter Frost64 Dependent Features
+@end ifset
+@ifclear GENERIC
+@node Machine Dependencies
+@chapter Frost64 Dependent Features
+@end ifclear
+
+@cindex Frost64 support
+@menu
+* Frost64 Options::             Options
+* Frost64 Syntax::              Syntax
+* Frost64 Directives::          Machine Directives
+* Frost64 Relocations::         Relocations
+@end menu
+
+@node Frost64 Options
+@section Options
+@cindex Frost64 options (none)
+@cindex options for Frost64 (none)
+@code{@value{AS}} has no additional command-line options for Frost64.
+
+@node Frost64 Syntax
+@section Syntax
+Instructions are written in the same way as for the native Frost64 assembler:
+the destination comes first, then any other operands, separated by commas.
+Instructions, registers and sizes can be in upper or lower case, but the names
+of symbols are case sensitive.
+
+@menu
+* Frost64-Chars::               Special Characters
+* Frost64-Regs::                Register Names
+* Frost64-Sizes::               Operand Sizes
+* Frost64-Addressing::          Addressing Modes
+@end menu
+
+@node Frost64-Chars
+@subsection Special Characters
+@cindex line comment character, Frost64
+@cindex Frost64 line comment character
+A @samp{;} starts a comment that extends to the end of the line.  If a
+@samp{#} is the first character of a line then the whole line is a comment, but
+it can also be a logical line number directive (@pxref{Comments}) or a
+preprocessor control command (@pxref{Preprocessing}).
+
+@cindex line separator, Frost64
+There is no character that separates statements on the same line.
+
+@node Frost64-Regs
+@subsection Register Names
+@cindex Frost64 registers
+@cindex register names, Frost64
+The registers are @samp{r0} to @samp{r15}, @samp{scp}, @samp{sbp}, @samp{stp},
+@samp{cr0} to @samp{cr7}, @samp{sts} and @samp{ip}.  A symbol with the name of
+a register has to be in quotes when it is used in an instruction:
+
+@smallexample
+call r1         ; the address is in r1
+call "r1"       ; the function is called r1
+@end smallexample
+
+@node Frost64-Sizes
+@subsection Operand Sizes
+@cindex Frost64 operand sizes
+@samp{byte}, @samp{word}, @samp{dword} or @samp{qword} before an operand gives
+its size.  An operand without one has the size of the operand before it, if that
+one was given a size.  Otherwise registers and memory are 64 bits, and
+immediates have the size of the operand before them.  This means that a size at
+the start is for the whole instruction, and an operand of a different size gets
+zero extended:
+
+@smallexample
+add dword r0, r1            ; both are 32 bits
+mov r0, byte [r1]           ; zero extends the byte into all of r0
+@end smallexample
+
+This differs from the native assembler in the size of immediates without one,
+where that uses the smallest size that fits.
+
+@node Frost64-Addressing
+@subsection Addressing Modes
+@cindex addressing modes, Frost64
+@cindex Frost64 addressing modes
+Memory operands are in square brackets, and can have any of these forms, where
+@var{imm} is any expression:
+
+@smallexample
+[@var{imm}]
+[@var{reg}]
+[@var{reg} @r{+/-} @var{reg}]
+[@var{reg} @r{+/-} @var{imm}]
+[@var{imm} @r{+/-} @var{reg}]
+[@var{reg} * @var{reg}]
+[@var{reg} * @var{imm}]
+[@var{reg} * @var{reg} @r{+/-} @var{reg}]
+[@var{reg} * @var{reg} @r{+/-} @var{imm}]
+[@var{reg} * @var{imm} @r{+/-} @var{reg}]
+[@var{reg} * @var{imm} @r{+/-} @var{imm}]
+@end smallexample
+
+Everything without a register in it is added together, so @samp{[4 + r0 + foo -
+1]} is a register and an immediate.  Immediates use the smallest size that they
+fit in, or 64 bits if they depend on the address of a symbol.  The hardware can
+also add 2 immediates, but @code{@value{AS}} does that itself.
+
+@node Frost64 Directives
+@section Frost64 Machine Directives
+@cindex machine directives, Frost64
+@cindex Frost64 machine directives
+@table @code
+@cindex @code{dword} directive, Frost64
+@item .dword @var{expressions}
+Same as @code{.long}, for 32-bit values.
+@cindex @code{qword} directive, Frost64
+@item .qword @var{expressions}
+Same as @code{.quad}, for 64-bit values.
+@end table
+
+@code{.word} is for 16-bit values.  Aligning a section with code in it fills the
+gap with @code{nop} instructions.
+
+@node Frost64 Relocations
+@section Relocations
+@cindex Frost64 relocations
+@cindex relocations, Frost64
+Any immediate or data can use a symbol, or the difference of a symbol and
+something in the current section.  The relocation is chosen by the size of
+that: @code{R_FROST64_8}, @code{R_FROST64_16}, @code{R_FROST64_32} and
+@code{R_FROST64_64} for addresses, and @code{R_FROST64_PC8},
+@code{R_FROST64_PC16}, @code{R_FROST64_PC32} and @code{R_FROST64_PC64} for
+differences.  The linker gives an error for a value that doesn't fit.

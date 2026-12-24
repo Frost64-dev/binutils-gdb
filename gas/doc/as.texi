@@ -8209,6 +8209,9 @@ subject, see the hardware manufacturer's manual.
 @ifset EPIPHANY
 * Epiphany-Dependent::          EPIPHANY Dependent Features
 @end ifset
+@ifset FROST64
+* Frost64-Dependent::           Frost64 Dependent Features
+@end ifset
 @ifset H8/300
 * H8/300-Dependent::            Renesas H8/300 Dependent Features
 @end ifset
@@ -8425,6 +8428,10 @@ family.
 
 @ifset EPIPHANY
 @include c-epiphany.texi
+@end ifset
+
+@ifset FROST64
+@include c-frost64.texi
 @end ifset
 
 @ifset H8/300

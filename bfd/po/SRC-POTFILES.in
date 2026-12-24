@@ -58,6 +58,7 @@ cpu-d30v.c
 cpu-dlx.c
 cpu-epiphany.c
 cpu-fr30.c
+cpu-frost64.c
 cpu-frv.c
 cpu-ft32.c
 cpu-h8300.c
@@ -235,6 +236,7 @@ elf32.c
 elf64-alpha.c
 elf64-amdgcn.c
 elf64-bpf.c
+elf64-frost64.c
 elf64-gen.c
 elf64-hppa.c
 elf64-hppa.h

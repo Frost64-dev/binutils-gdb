@@ -37,6 +37,7 @@
 @set D10V
 @set D30V
 @set EPIPHANY
+@set FROST64
 @set H8/300
 @set HPPA
 @set I370

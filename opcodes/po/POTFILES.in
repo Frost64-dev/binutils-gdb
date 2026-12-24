@@ -54,6 +54,8 @@ fr30-dis.c
 fr30-ibld.c
 fr30-opc.c
 fr30-opc.h
+frost64-dis.c
+frost64-opc.c
 frv-asm.c
 frv-desc.c
 frv-desc.h

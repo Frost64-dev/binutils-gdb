@@ -111,6 +111,7 @@
 #include "elf/bpf.h"
 #include "elf/epiphany.h"
 #include "elf/fr30.h"
+#include "elf/frost64.h"
 #include "elf/frv.h"
 #include "elf/ft32.h"
 #include "elf/h8.h"
@@ -1235,6 +1236,7 @@ guess_is_rela (unsigned int e_machine)
     case EM_FT32:
     case EM_CYGNUS_FR30:
     case EM_CYGNUS_FRV:
+    case EM_FROST64:
     case EM_H8S:
     case EM_H8_300:
     case EM_H8_300H:
@@ -2142,6 +2144,10 @@ dump_relocations (Filedata *          filedata,
 	case EM_FR30:
 	case EM_CYGNUS_FR30:
 	  rtype = elf_fr30_reloc_type (type);
+	  break;
+
+	case EM_FROST64:
+	  rtype = elf_frost64_reloc_type (type);
 	  break;
 
 	case EM_CYGNUS_FRV:
@@ -3455,7 +3461,7 @@ get_machine_name (unsigned e_machine)
     case EM_ADAPTEVA_EPIPHANY:	return "Adapteva EPIPHANY";
     case EM_CYGNUS_FRV:		return "Fujitsu FR-V";
     case EM_S12Z:               return "Freescale S12Z";
-    case EM_FROST64:          return "Frost64";
+    case EM_FROST64:		return "Frost64";
 
     default:
       snprintf (buff, sizeof (buff), _("<unknown>: 0x%x"), e_machine);
@@ -15461,6 +15467,8 @@ is_32bit_abs_reloc (Filedata * filedata, unsigned int reloc_type)
       return reloc_type == 3; /* R_FR30_32.  */
     case EM_FT32:
       return reloc_type == 1; /* R_FT32_32.  */
+    case EM_FROST64:
+      return reloc_type == 3; /* R_FROST64_32.  */
     case EM_H8S:
     case EM_H8_300:
     case EM_H8_300H:
@@ -15634,6 +15642,8 @@ is_32bit_pcrel_reloc (Filedata * filedata, unsigned int reloc_type)
     case EM_AVR_OLD:
     case EM_AVR:
       return reloc_type == 36; /* R_AVR_32_PCREL.  */
+    case EM_FROST64:
+      return reloc_type == 7; /* R_FROST64_PC32.  */
     case EM_LOONGARCH:
       return reloc_type == 99;  /* R_LARCH_32_PCREL.  */
     case EM_MICROBLAZE:
@@ -15700,6 +15710,8 @@ is_64bit_abs_reloc (Filedata * filedata, unsigned int reloc_type)
       return reloc_type == 5; /* R_ARC_64.  */
     case EM_ALPHA:
       return reloc_type == 2; /* R_ALPHA_REFQUAD.  */
+    case EM_FROST64:
+      return reloc_type == 4; /* R_FROST64_64.  */
     case EM_IA_64:
       return (reloc_type == 0x26    /* R_IA64_DIR64MSB.  */
 	      || reloc_type == 0x27 /* R_IA64_DIR64LSB.  */);
@@ -15746,6 +15758,8 @@ is_64bit_pcrel_reloc (Filedata * filedata, unsigned int reloc_type)
       return reloc_type == 260;	/* R_AARCH64_PREL64.  */
     case EM_ALPHA:
       return reloc_type == 11; /* R_ALPHA_SREL64.  */
+    case EM_FROST64:
+      return reloc_type == 8; /* R_FROST64_PC64.  */
     case EM_IA_64:
       return (reloc_type == 0x4e    /* R_IA64_PCREL64MSB.  */
 	      || reloc_type == 0x4f /* R_IA64_PCREL64LSB.  */);
@@ -15814,6 +15828,8 @@ is_16bit_abs_reloc (Filedata * filedata, unsigned int reloc_type)
     case EM_CYGNUS_D10V:
     case EM_D10V:
       return reloc_type == 3; /* R_D10V_16.  */
+    case EM_FROST64:
+      return reloc_type == 2; /* R_FROST64_16.  */
     case EM_FT32:
       return reloc_type == 2; /* R_FT32_16.  */
     case EM_H8S:
@@ -15873,6 +15889,8 @@ is_8bit_abs_reloc (Filedata * filedata, unsigned int reloc_type)
 {
   switch (filedata->file_header.e_machine)
     {
+    case EM_FROST64:
+      return reloc_type == 1; /* R_FROST64_8.  */
     case EM_RISCV:
       return reloc_type == 54; /* R_RISCV_SET8.  */
     case EM_Z80:
@@ -16097,6 +16115,7 @@ is_none_reloc (Filedata * filedata, unsigned int reloc_type)
     case EM_ARC_COMPACT3_64: /* R_ARC_NONE.  */
     case EM_ARM:     /* R_ARM_NONE.  */
     case EM_CRIS:    /* R_CRIS_NONE.  */
+    case EM_FROST64:   /* R_FROST64_NONE.  */
     case EM_FT32:    /* R_FT32_NONE.  */
     case EM_IA_64:   /* R_IA64_NONE.  */
     case EM_K1OM:    /* R_X86_64_NONE.  */
